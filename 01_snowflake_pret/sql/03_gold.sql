@@ -1,13 +1,11 @@
-USE ROLE      ACCOUNTADMIN;
+USE ROLE ACCOUNTADMIN;
 USE WAREHOUSE COMPUTE_WH;
-USE DATABASE  IPRET;
+USE DATABASE IPRET;
+CREATE SCHEMA IF NOT EXISTS GOLD;
+USE SCHEMA IPRET.GOLD;
 
 
--- Création du schéma de la zone Silver
-CREATE SCHEMA GOLD;
 
--- Utilisation du schéma 
-USE SCHEMA    IPRET.GOLD;
 
 
 ----------------------------------------------------------------------------
@@ -49,7 +47,7 @@ WITH select_zone_geographique AS
     FROM silver.dim_code_postal cp
         inner join silver.dim_departement d on cp.ID_DIM_DEPT_FK =d.ID_DIM_DEPT
         inner join silver.dim_region r on d.ID_DIM_REGION_FK =r.ID_DIM_REGION
-        inner join silver.dim_pays p on d.ID_DIM_REGION_FK =r.ID_DIM_REGION
+        inner join silver.dim_pays p on r.ID_DIM_PAYS_FK = p.ID_DIM_PAYS
 )    
 select ID_CLIENT, NOM_CLIENT, PRENOM_CLIENT, TELEPHONE_CLIENT, EMAIL_CLIENT, ACTIF, 
        CD_TYPE_CLIENT, LB_TYPE_CLIENT, 
@@ -336,3 +334,26 @@ order by ID_REMB;
 
 -- Sélection des données
 select * from gold.fait_remboursement order by ID_REMB;
+
+
+
+
+SELECT 'dim_client' AS t, COUNT(*) FROM gold.dim_client
+UNION ALL SELECT 'dim_temps', COUNT(*) FROM gold.dim_temps
+UNION ALL SELECT 'fait_pret', COUNT(*) FROM gold.fait_pret
+UNION ALL SELECT 'fait_echeancier', COUNT(*) FROM gold.fait_echeancier
+UNION ALL SELECT 'fait_remboursement', COUNT(*) FROM gold.fait_remboursement;
+
+
+
+
+SELECT c.LB_NOM_REGION,
+       p.CD_TYPE_PRET,
+       COUNT(*)                 AS nb_prets,
+       SUM(p.MONTANT_PRET)      AS montant_total,
+       ROUND(AVG(p.TAUX_INTERET), 2) AS taux_moyen
+FROM gold.fait_pret p
+JOIN gold.dim_client c ON p.ID_CLIENT = c.ID_CLIENT
+GROUP BY c.LB_NOM_REGION, p.CD_TYPE_PRET
+ORDER BY montant_total DESC
+LIMIT 10;
