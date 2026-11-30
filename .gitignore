@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Donnees
+*.csv
+data/
+
+# Identifiants et fichiers locaux
+.env
+profiles.yml
+.snowflake/
+
+# dbt
+target/
+dbt_packages/
+logs/
