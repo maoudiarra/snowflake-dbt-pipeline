@@ -613,4 +613,11 @@ from bronze.remboursement r
 -- Sélection des données
 SELECT *
 from silver.fait_remboursement;
+
+
+
+SELECT 'PRET' AS t,          (SELECT COUNT(*) FROM bronze.pret)          AS bronze, (SELECT COUNT(*) FROM silver.fait_pret)          AS silver
+UNION ALL SELECT 'ECHEANCIER',    (SELECT COUNT(*) FROM bronze.echeancier),    (SELECT COUNT(*) FROM silver.fait_echeancier)
+UNION ALL SELECT 'REMBOURSEMENT', (SELECT COUNT(*) FROM bronze.remboursement), (SELECT COUNT(*) FROM silver.fait_remboursement)
+UNION ALL SELECT 'CLIENT',        (SELECT COUNT(*) FROM bronze.client),        (SELECT COUNT(*) FROM silver.dim_client);
                                                                                                                                                                                                                                                                                                                                                                                            
