@@ -52,3 +52,14 @@ Snowflake · SQL · dbt Core · Python · Git
 ## Crédits
 
 Projets basés sur la formation de Martinien Adda (chaîne YouTube iData Formation). Les données sont celles fournies dans le cours et ne sont pas incluses dans ce dépôt.
+
+### Indicateurs bancaires et audit de qualité des données
+Requêtes : `04_indicateurs_bancaires.sql` (portefeuille, statuts, recouvrement, impayés, encours, production annuelle).
+
+Constats sur le jeu de données (synthétique) :
+- **Échéancier incomplet** : 4 échéances par prêt alors que la durée moyenne est de 89 mois → l'encours reste à 91 % même pour les prêts de 2015.
+- **Statuts incohérents avec les paiements** : 25 % d'échéances sans remboursement, mais un taux de recouvrement ≈ 100 % (> 100 % pour certains types) → paiements multiples sur une même échéance.
+- **Statut « En attente » sur des échéances échues**, statuts « Annulée » et « Partiellement réglée » jamais utilisés.
+- **Année 2023 partielle** (6 576 prêts contre ~30 000/an) à exclure des comparaisons annuelles.
+
+En contexte réel, ces écarts feraient l'objet de règles de contrôle qualité et d'un retour à l'équipe source avant toute restitution.
